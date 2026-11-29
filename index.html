@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FBF9F5">
+  <title>Villa Vista Mijas — Prywatna willa z basenem na Costa del Sol | Rezerwacja bezpośrednia</title>
+  <meta name="description" content="Wynajmij bezpośrednio słoneczną willę z prywatnym basenem w Mijas na Costa del Sol. 4 sypialnie, 3 łazienki, do 8 osób, 0% prowizji portali.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E6F7C'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='600' letter-spacing='-1' fill='%23FBF9F5'%3EVV%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph & Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Villa Vista Mijas">
+  <meta property="og:title" content="Villa Vista Mijas — Prywatna willa z basenem na Costa del Sol | Rezerwacja bezpośrednia">
+  <meta property="og:description" content="Wynajmij bezpośrednio słoneczną willę z prywatnym basenem w Mijas na Costa del Sol. 4 sypialnie, 3 łazienki, do 8 osób, 0% prowizji portali.">
+  <meta property="og:image" content="img/dom.jpg">
+  <meta property="og:image:alt" content="Villa Vista Mijas — biała willa z tarasami i prywatnym basenem">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Villa Vista Mijas — Prywatna willa z basenem na Costa del Sol">
+  <meta name="twitter:description" content="4 sypialnie, 3 łazienki, prywatny basen i ogród w Mijas. Rezerwuj bezpośrednio u właściciela — 0% prowizji portali.">
+  <meta name="twitter:image" content="img/dom.jpg">
+
+  <!-- Structured Data (VacationRental) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VacationRental",
+    "name": "Villa Vista Mijas",
+    "description": "Prywatna willa wakacyjna z basenem i ogrodem na wzgórzach Mijas, Costa del Sol. 4 sypialnie, 3 łazienki, do 8 gości, rezerwacja bezpośrednia.",
+    "image": [
+      "img/dom.jpg",
+      "img/taras.jpg",
+      "img/ogrod.jpg"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mijas",
+      "addressRegion": "Málaga",
+      "addressCountry": "ES"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 36.5959,
+      "longitude": -4.6372
+    },
+    "numberOfRooms": 4,
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "maxValue": 8,
+      "unitText": "guests"
+    },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Private swimming pool", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Fast Wi-Fi", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Private gated parking", "value": true }
+    ],
+    "priceRange": "€350 - €450"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-inner" aria-label="Główna nawigacja" data-i18n-aria="nav.ariaMain">
+      <a class="brand" href="#top">
+        <span class="brand__name">Villa Vista</span>
+        <span class="brand__sub">Mijas</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#o-willi" data-i18n="nav.about">O willi</a>
+        <a href="#wnetrza" data-i18n="nav.interiors">Wnętrza</a>
+        <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+        <a href="#cennik" data-i18n="nav.pricing">Cennik</a>
+        <a href="#lokalizacja" data-i18n="nav.location">Lokalizacja</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Wybierz język" data-i18n-aria="nav.langAria">
+          <button type="button" class="lang-btn" data-lang="pl" aria-pressed="true">PL</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn--primary nav-cta" href="#kalkulator" data-i18n="nav.cta">Sprawdź termin</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Otwórz menu" data-i18n-aria="nav.openMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (< 900px) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Menu mobilne" data-i18n-aria="nav.mobileAria">
+    <div class="drawer-head">
+      <a class="brand" href="#top" data-drawer-close>
+        <span class="brand__name">Villa Vista</span>
+        <span class="brand__sub">Mijas</span>
+      </a>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Zamknij menu" data-i18n-aria="nav.closeMenu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Linki mobilne" data-i18n-aria="nav.mobileAria">
+      <a href="#o-willi" data-drawer-close data-i18n="nav.about">O willi</a>
+      <a href="#wnetrza" data-drawer-close data-i18n="nav.interiors">Wnętrza</a>
+      <a href="#galeria" data-drawer-close data-i18n="nav.gallery">Galeria</a>
+      <a href="#cennik" data-drawer-close data-i18n="nav.pricing">Cennik</a>
+      <a href="#lokalizacja" data-drawer-close data-i18n="nav.location">Lokalizacja</a>
+      <a href="#faq" data-drawer-close data-i18n="nav.faq">FAQ</a>
+      <a href="#kontakt" data-drawer-close data-i18n="nav.contact">Kontakt</a>
+    </nav>
+
+    <div class="drawer-lang">
+      <span class="drawer-lang__label" data-i18n="nav.language">Język</span>
+      <div class="lang-switch" role="group" aria-label="Wybierz język" data-i18n-aria="nav.langAria">
+        <button type="button" class="lang-btn" data-lang="pl" aria-pressed="true">PL</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+
+    <div class="drawer-cta">
+      <a class="btn btn--primary" href="#kalkulator" data-drawer-close data-i18n="nav.cta">Sprawdź termin</a>
+      <a class="btn btn--whatsapp" id="drawerWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="common.whatsappDirect">Napisz na WhatsApp</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- 1. Hero + Converting Stay Calculator -->
+    <section class="hero" id="kalkulator">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__img" src="img/dom.jpg" fetchpriority="high" alt="Villa Vista Mijas — biała willa z tarasami i prywatnym basenem" data-i18n-alt="images.dom">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Rezerwacja bezpośrednia · 0% prowizji portali</span>
+        </div>
+
+        <h1 class="hero__title" data-i18n-html="hero.title">Villa Vista <em>Mijas</em></h1>
+        <p class="hero__sub" data-i18n="hero.subtitle">Słoneczna, prywatna willa z basenem i palmowym ogrodem na wzgórzach Costa del Sol. Cztery sypialnie dla maksymalnie 8 gości — wynajem bezpośrednio od właściciela.</p>
+
+        <div class="calc-shell">
+          <form class="calc-form" id="calcForm" novalidate>
+            <label class="calc-field">
+              <span class="calc-field__label" data-i18n="calc.checkIn">Data przyjazdu</span>
+              <input type="date" id="calcCheckIn" required>
+            </label>
+
+            <label class="calc-field">
+              <span class="calc-field__label" data-i18n="calc.checkOut">Data wyjazdu</span>
+              <input type="date" id="calcCheckOut" required>
+            </label>
+
+            <label class="calc-field calc-field--guests">
+              <span class="calc-field__label" data-i18n="calc.guests">Liczba gości</span>
+              <select id="calcGuests"></select>
+            </label>
+
+            <button class="btn btn--primary calc-submit" type="submit" data-i18n="calc.submit">Oblicz cenę i sprawdź termin</button>
+          </form>
+
+          <div class="calc-quick" id="calcQuick" role="group" aria-label="Szybki wybór długości pobytu" data-i18n-aria="calc.quickAria"></div>
+
+          <div class="calc-result" id="calcResult" aria-live="polite"></div>
+
+          <p class="hero__price-meta" id="heroPriceMeta"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Key Facts Strip -->
+    <section class="facts-strip" aria-label="Najważniejsze parametry willi" data-i18n-aria="facts.aria">
+      <div class="wrap">
+        <ul class="facts-list" id="factsList"></ul>
+      </div>
+    </section>
+
+    <!-- 3. About the Villa & Why Direct Booking -->
+    <section class="section" id="o-willi">
+      <div class="wrap">
+        <div class="story-grid">
+          <div class="story-visuals reveal">
+            <button type="button" class="story-arch" data-lightbox-src="img/taras.jpg" aria-label="Powiększ zdjęcie zadaszonego tarasu" data-i18n-aria="about.openTerrace">
+              <img src="img/taras.jpg" alt="Zadaszony taras z jadalnią i strefą wypoczynku" data-i18n-alt="images.taras" loading="lazy">
+            </button>
+            <button type="button" class="story-inset" data-lightbox-src="img/ogrod.jpg" aria-label="Powiększ zdjęcie ogrodu z basenem" data-i18n-aria="about.openGarden">
+              <img src="img/ogrod.jpg" alt="Ogród z basenem, palmami i strefą lounge pod parasolem" data-i18n-alt="images.ogrod" loading="lazy">
+            </button>
+          </div>
+
+          <div class="story-copy reveal">
+            <p class="eyebrow" data-i18n="about.eyebrow">Andaluzyjski azyl</p>
+            <h2 data-i18n-html="about.title">Prywatny dom w sercu <em>słonecznego Mijas</em></h2>
+            <p class="lead" data-i18n="about.p1">Villa Vista Mijas powstała jako nasz rodzinny dom w Andaluzji — miejsce niespiesznych śniadań pod łukami tarasu, popołudni przy prywatnym basenie i ciepłych wieczorów w blasku rattanowych lamp.</p>
+            <p class="lead" data-i18n="about.p2">Cała nieruchomość i ogrodzony ogród z palmami są wyłącznie do dyspozycji Twojej rodziny lub grupy przyjaciół. Zadbaliśmy o naturalne materiały, klimatyzację w każdej sypialni i szybkie Wi-Fi, byś mógł tu zarówno w pełni wypocząć, jak i wygodnie pracować zdalnie.</p>
+            <blockquote class="story-copy__quote" data-i18n="about.quote">„Chcemy, abyś od pierwszej chwili czuł się jak u siebie — bez hotelowego zgiełku i bez pośredników.”</blockquote>
+            <div class="story-actions">
+              <a class="btn btn--primary" href="#kalkulator" data-i18n="about.ctaCalc">Wyceń swój pobyt</a>
+              <a class="btn btn--outline" id="aboutWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="about.ctaWa">Zapytaj właściciela na WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pillars of Direct Booking Trust -->
+        <div class="pillars reveal">
+          <div class="pillars__head">
+            <p class="eyebrow" data-i18n="pillars.eyebrow">Dlaczego bezpośrednio?</p>
+            <h2 data-i18n-html="pillars.title">Rezerwujesz u źródła — <em>taniej i pewniej</em></h2>
+          </div>
+          <div class="pillars__grid" id="pillarsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interiors Showcase (Bedrooms 1–4 & Bathrooms 1–3) -->
+    <section class="section section--sand" id="wnetrza">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="interiors.eyebrow">Wnętrza willi</p>
+            <h2 data-i18n-html="interiors.title">Cztery sypialnie <em>i trzy łazienki</em></h2>
+            <p class="lead" data-i18n="interiors.lead">Jasne, przestronne pokoje wykończone drewnem, lnem i naturalnym kamieniem. Dwie sypialnie na piętrze i dwie na parterze zapewniają komfort i prywatność dla 8 gości.</p>
+          </div>
+
+          <div class="interiors-tabs" role="tablist" aria-label="Filtruj wnętrza" data-i18n-aria="interiors.tabsAria">
+            <button type="button" class="tab-btn" role="tab" data-interior-tab="all" aria-selected="true" data-i18n="interiors.tabAll">Wszystkie</button>
+            <button type="button" class="tab-btn" role="tab" data-interior-tab="bedrooms" aria-selected="false" data-i18n="interiors.tabBedrooms">Sypialnie (4)</button>
+            <button type="button" class="tab-btn" role="tab" data-interior-tab="bathrooms" aria-selected="false" data-i18n="interiors.tabBathrooms">Łazienki (3)</button>
+          </div>
+        </div>
+
+        <div class="interiors-group reveal" id="bedroomsGroup">
+          <div class="interiors-subhead">
+            <h3 data-i18n="interiors.bedroomsHeading">Sypialnie</h3>
+            <span data-i18n="interiors.bedroomsSub">4 łóżka małżeńskie · klimatyzacja w każdym pokoju</span>
+          </div>
+          <div class="rooms-grid" id="bedroomsGrid"></div>
+        </div>
+
+        <div class="interiors-group reveal" id="bathroomsGroup">
+          <div class="interiors-subhead">
+            <h3 data-i18n="interiors.bathroomsHeading">Łazienki</h3>
+            <span data-i18n="interiors.bathroomsSub">Świeże ręczniki, suszarka i naturalne kosmetyki powitalne</span>
+          </div>
+          <div class="baths-grid" id="bathroomsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Full Bento Gallery (All 11 Photos) -->
+    <section class="section" id="galeria">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="gallery.eyebrow">Pełna galeria</p>
+            <h2 data-i18n-html="gallery.title">Zobacz każdy <em>zakątek willi</em></h2>
+            <p class="lead" data-i18n="gallery.lead">Kliknij dowolne zdjęcie, aby otworzyć podgląd pełnoekranowy z nawigacją klawiaturą i gestami przesuwania.</p>
+          </div>
+
+          <div class="gallery-filters" id="galleryFilters" role="group" aria-label="Filtry galerii" data-i18n-aria="gallery.filtersAria"></div>
+        </div>
+
+        <div class="gallery-grid reveal" id="galleryGrid" data-filter="all"></div>
+      </div>
+    </section>
+
+    <!-- 6. Transparent Pricing + 4-Step Process + Amenities -->
+    <section class="section section--sand" id="cennik">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="pricing.eyebrow">Cennik i warunki</p>
+            <h2 data-i18n-html="pricing.title">Przejrzysta cena <em>za całą willę</em></h2>
+            <p class="lead" data-i18n="pricing.lead">Bez ukrytych opłat serwisowych i bez prowizji portali. Im dłuższy pobyt w Andaluzji, tym niższa stawka za noc.</p>
+          </div>
+        </div>
+
+        <div class="pricing-layout reveal">
+          <div>
+            <div class="tiers-grid" id="tiersGrid"></div>
+            <div class="terms-card" id="termsCard"></div>
+          </div>
+
+          <div class="steps-card">
+            <h3 data-i18n="steps.title">Rezerwacja w 4 prostych krokach</h3>
+            <ol class="steps-list" id="stepsList"></ol>
+            <div class="steps-card__cta">
+              <a class="btn btn--primary" href="#kalkulator" data-i18n="steps.ctaCalc">Oblicz cenę pobytu</a>
+              <a class="btn btn--outline" href="#kontakt" data-i18n="steps.ctaContact">Zadaj pytanie</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="amenities-wrap reveal">
+          <p class="eyebrow" data-i18n="amenities.eyebrow">Standard i wyposażenie</p>
+          <h2 data-i18n-html="amenities.title">Wszystko, czego potrzebujesz <em>na miejscu</em></h2>
+          <div class="amenities-grid" id="amenitiesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Location with Real Interactive Leaflet Map -->
+    <section class="section" id="lokalizacja">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="location.eyebrow">Lokalizacja</p>
+            <h2 data-i18n-html="location.title">Wzgórza Mijas, <em>Costa del Sol</em></h2>
+            <p class="lead" data-i18n="location.lead">Spokojna, zielona okolica z szybkim dojazdem do piaszczystych plaż Fuengiroli, urokliwego białego miasteczka Mijas Pueblo oraz lotniska w Maladze.</p>
+          </div>
+        </div>
+
+        <div class="location-grid reveal">
+          <div class="distances-card">
+            <div class="distances-head">
+              <span class="distances-head__title" data-i18n="location.distancesTitle">Czasy dojazdu</span>
+              <button type="button" class="btn-map-reset" id="resetMapVillaBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span data-i18n="location.backToVilla">Wróć do willi</span>
+              </button>
+            </div>
+            <ul class="distances-list" id="distancesList"></ul>
+            <p class="distances-note" data-i18n="location.driveNote">Orientacyjne czasy dojazdu samochodem. Kliknij punkt na liście, aby wskazać go na mapie.</p>
+            <div class="distances-foot">
+              <a class="btn btn--outline btn--sm" id="googleMapsLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="location.openMaps">Otwórz okolicę w Google Maps</a>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <div id="villaMap" aria-label="Interaktywna mapa lokalizacji Villa Vista Mijas" data-i18n-aria="location.mapAria"></div>
+            <div class="map-fallback" id="mapFallback">
+              <strong data-i18n="location.fallbackTitle">Villa Vista Mijas · Costa del Sol</strong>
+              <p data-i18n="location.fallbackDesc">Wzgórza Mijas (36.5959° N, 4.6372° W) — ok. 10 min od plaży w Fuengiroli i 25 min od lotniska w Maladze.</p>
+              <a class="btn btn--primary btn--sm" id="googleMapsFallbackLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="location.openMaps">Otwórz okolicę w Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ Interactive Accordion -->
+    <section class="section section--sand" id="faq">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow" data-i18n="faq.eyebrow">Najczęstsze pytania</p>
+          <h2 data-i18n-html="faq.title">Wszystko, co warto wiedzieć <em>przed przyjazdem</em></h2>
+          <p class="lead" data-i18n="faq.lead">Zebraliśmy odpowiedzi na pytania, które najczęściej zadają nam goście planujący pobyt w Villa Vista Mijas.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Closing Banner -->
+    <section class="closing-banner">
+      <img class="closing-banner__img" src="img/ogrod.jpg" alt="Ogród z basenem, palmami i strefą lounge pod parasolem" data-i18n-alt="images.ogrod" loading="lazy">
+      <div class="closing-banner__inner reveal">
+        <h2 data-i18n-html="closing.title">Twoje wakacje pod <em>andaluzyjskim słońcem</em> czekają</h2>
+        <p data-i18n="closing.subtitle">Sprawdź cenę wybranego terminu w kalkulatorze i zarezerwuj bezpośrednio u właściciela — bez prowizji portali.</p>
+        <div class="closing-banner__actions">
+          <a class="btn btn--primary" href="#kalkulator" data-i18n="closing.ctaCalc">Oblicz cenę i sprawdź termin</a>
+          <a class="btn btn--ghost-light" id="closingWaLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="common.whatsappDirect">Napisz na WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Contact Section -->
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="eyebrow" data-i18n="contact.eyebrow">Kontakt bezpośredni</p>
+            <h2 data-i18n-html="contact.title">Zapytaj o termin <em>bez zobowiązań</em></h2>
+            <p class="lead" data-i18n="contact.lead">Napisz na WhatsApp lub wyślij wiadomość przez formularz. Odpowiadamy osobiście w ciągu maksymalnie 24 godzin i przesyłamy potwierdzenie dostępności.</p>
+
+            <div class="contact-channels">
+              <a class="channel-card" id="contactWaCard" href="#" target="_blank" rel="noopener noreferrer">
+                <span class="channel-card__icon channel-card__icon--wa" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.34 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.89 9.89 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.waLabel">WhatsApp (najszybsza odpowiedź)</small>
+                  <strong id="contactWaNumber">+48 000 000 000</strong>
+                </span>
+              </a>
+
+              <a class="channel-card" id="contactEmailCard" href="#">
+                <span class="channel-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </span>
+                <span>
+                  <small data-i18n="contact.emailLabel">E-mail bezpośrednio do właściciela</small>
+                  <strong id="contactEmailText">kontakt@villavistamijas.com</strong>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-meta" id="contactMeta"></div>
+          </div>
+
+          <div class="contact-form-card reveal">
+            <div class="form-prefill-note" id="formPrefillNote" role="status">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="form.prefillNotice">Szczegóły pobytu z kalkulatora zostały wpisane do wiadomości.</span>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field" data-field="name">
+                  <label for="fName" data-i18n="form.name">Imię i nazwisko *</label>
+                  <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Jan Kowalski" data-i18n-placeholder="form.namePh">
+                  <span class="field-error" id="errName"></span>
+                </div>
+
+                <div class="form-field" data-field="email">
+                  <label for="fEmail" data-i18n="form.email">Adres e-mail *</label>
+                  <input type="email" id="fEmail" name="email" autocomplete="email" required placeholder="jan@example.com" data-i18n-placeholder="form.emailPh">
+                  <span class="field-error" id="errEmail"></span>
+                </div>
+
+                <div class="form-field" data-field="phone">
+                  <label for="fPhone" data-i18n="form.phone">Telefon / WhatsApp (opcjonalnie)</label>
+                  <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="+48 600 000 000" data-i18n-placeholder="form.phonePh">
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-field" data-field="dates">
+                  <label for="fDates" data-i18n="form.dates">Planowany termin i liczba osób</label>
+                  <input type="text" id="fDates" name="dates" placeholder="np. 12–19 lipca, 6 osób" data-i18n-placeholder="form.datesPh">
+                  <span class="field-error"></span>
+                </div>
+
+                <div class="form-field form-field--full" data-field="message">
+                  <label for="fMessage" data-i18n="form.message">Wiadomość *</label>
+                  <textarea id="fMessage" name="message" required placeholder="Napisz, jaki termin Cię interesuje lub o co chcesz zapytać..." data-i18n-placeholder="form.messagePh"></textarea>
+                  <span class="field-error" id="errMessage"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <p class="form-privacy" data-i18n="form.privacy">Zapytanie nie jest wiążącą rezerwacją. Dane służą wyłącznie do udzielenia odpowiedzi.</p>
+                <button type="submit" class="btn btn--primary" data-i18n="form.submit">Wyślij zapytanie</button>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">Villa Vista Mijas</a>
+          <p class="footer-desc" data-i18n="footer.desc">Prywatna willa wakacyjna z basenem i ogrodem na wzgórzach Mijas, Costa del Sol. Wynajem bezpośredni od właściciela.</p>
+          <span class="footer-license" id="footerLicense"></span>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.colVilla">Willa</h3>
+          <ul>
+            <li><a href="#o-willi" data-i18n="nav.about">O willi</a></li>
+            <li><a href="#wnetrza" data-i18n="nav.interiors">Wnętrza</a></li>
+            <li><a href="#galeria" data-i18n="nav.gallery">Galeria</a></li>
+            <li><a href="#cennik" data-i18n="nav.pricing">Cennik</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.colInfo">Informacje</h3>
+          <ul>
+            <li><a href="#lokalizacja" data-i18n="nav.location">Lokalizacja</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="#kalkulator" data-i18n="nav.cta">Sprawdź termin</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.colContact">Kontakt</h3>
+          <ul>
+            <li><a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a id="footerEmailLink" href="#">kontakt@villavistamijas.com</a></li>
+            <li><span data-i18n="footer.locationLine">Mijas, Málaga, Hiszpania</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopy">© 2026 Villa Vista Mijas</span>
+        <span data-i18n="footer.directNote">Rezerwacja bezpośrednia · 0% prowizji portali</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Desktop >= 768px) -->
+  <a class="wa-float" id="floatWaLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Napisz przez WhatsApp" data-i18n-aria="common.whatsappDirect">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.34 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.89 9.89 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span data-i18n="common.whatsappShort">WhatsApp</span>
+  </a>
+
+  <!-- Sticky Mobile Conversion Bar (< 768px) -->
+  <div class="mobile-bar" role="region" aria-label="Szybka rezerwacja" data-i18n-aria="mobileBar.aria">
+    <div class="mobile-bar__price">
+      <strong id="mobileBarPrice">od 350 € / noc</strong>
+      <small data-i18n="mobileBar.sub">cała willa · 0% prowizji</small>
+    </div>
+    <div class="mobile-bar__actions">
+      <a class="mobile-bar__wa" id="mobileBarWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Napisz przez WhatsApp" data-i18n-aria="common.whatsappDirect">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.34 11.93-11.92 0-3.18-1.24-6.17-3.48-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.89 9.89 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+      </a>
+      <a class="btn btn--primary mobile-bar__cta" href="#kalkulator" data-i18n="nav.cta">Sprawdź termin</a>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Pro Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Galeria zdjęć" data-i18n-aria="lightbox.aria">
+    <div class="lightbox__top">
+      <span class="lightbox__counter" id="lbCounter">1 / 11</span>
+      <button type="button" class="lightbox__close" id="lbClose" aria-label="Zamknij podgląd" data-i18n-aria="lightbox.close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox__stage" id="lbStage">
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Poprzednie zdjęcie" data-i18n-aria="lightbox.prev">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lbImg" src="" alt="">
+        <figcaption class="lightbox__caption" id="lbCaption"></figcaption>
+      </figure>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Następne zdjęcie" data-i18n-aria="lightbox.next">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="lightbox__thumbs" id="lbThumbs"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
